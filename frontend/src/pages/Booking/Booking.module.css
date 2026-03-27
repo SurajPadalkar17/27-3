@@ -1,0 +1,182 @@
+.page { padding: var(--space-2xl) var(--space-lg) var(--space-3xl); }
+
+.title {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-xl);
+}
+
+.layout {
+  display: flex;
+  gap: var(--space-2xl);
+  align-items: flex-start;
+}
+
+.details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+}
+
+.card h3 {
+  font-size: var(--font-base);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+.turfName { font-size: var(--font-lg); font-weight: 600; }
+
+.turfAddr {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--space-sm) 0;
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.row:last-child { border-bottom: none; }
+
+.slotList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+}
+
+.slotChip {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.playerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.playerRow label { font-size: var(--font-sm); color: var(--color-text-secondary); }
+
+.playerInput {
+  width: 80px;
+  padding: 8px;
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-align: center;
+  font-size: var(--font-sm);
+  outline: none;
+}
+
+.noteField label {
+  display: block;
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.textarea {
+  width: 100%;
+  padding: 10px;
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--font-sm);
+  outline: none;
+  resize: vertical;
+}
+
+.textarea:focus { border-color: var(--color-primary); }
+
+/* Summary */
+.summaryCard {
+  width: 340px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-lg));
+  flex-shrink: 0;
+}
+
+.summaryCard h3 {
+  font-size: var(--font-lg);
+  margin-bottom: var(--space-md);
+}
+
+.totalRow { border-bottom: none; padding-top: var(--space-md); }
+
+.totalAmount {
+  color: var(--color-primary);
+  font-size: var(--font-xl);
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: var(--font-sm);
+  text-align: center;
+  padding: var(--space-sm);
+}
+
+.payBtn {
+  width: 100%;
+  padding: 14px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 700;
+  font-size: var(--font-base);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-top: var(--space-md);
+}
+
+.payBtn:hover:not(:disabled) { background: var(--color-primary-hover); }
+.payBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.secure {
+  text-align: center;
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-sm);
+}
+
+.backBtn {
+  padding: 10px 24px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .summaryCard { width: 100%; position: static; }
+}

@@ -1,0 +1,310 @@
+/* ─── Home Page ──────────────────────────────────────────────────── */
+.home { min-height: 100vh; }
+
+/* ── Hero ─────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  padding: 110px var(--space-lg) 90px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 520px;
+  background: linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg) 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  max-width: 860px;
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  font-family: var(--font-display);
+}
+
+.highlight {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+.heroSub {
+  color: var(--color-text-secondary);
+  font-size: var(--font-lg);
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+/* Hero glow orbs */
+.heroGlow {
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.07) 0%, transparent 65%);
+  top: -350px;
+  right: -200px;
+  pointer-events: none;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 60%);
+  bottom: -200px;
+  left: -150px;
+  pointer-events: none;
+}
+
+/* Nearby button */
+.nearbyBtn {
+  margin-top: var(--space-sm);
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.nearbyBtn:hover {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* ── Sections ─────────────────────────────────────────────────────── */
+.section {
+  padding: var(--space-3xl) 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl);
+  gap: var(--space-md);
+}
+
+.sectionTitle {
+  font-size: var(--font-3xl);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-xl);
+}
+
+.sectionHeader .sectionTitle { margin-bottom: 0; }
+
+.viewAll {
+  color: var(--color-secondary) !important;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-sm);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.viewAll:hover {
+  gap: 8px;
+  color: var(--color-secondary-hover) !important;
+}
+
+/* ── Sport Grid ───────────────────────────────────────────────────── */
+.sportGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-lg);
+}
+
+.sportCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text) !important;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+}
+
+.sportCard:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md), 0 0 20px rgba(16, 185, 129, 0.1);
+  background: rgba(16, 185, 129, 0.04);
+}
+
+.sportIcon { font-size: 2.5rem; line-height: 1; }
+
+.sportName {
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.sportCard:hover .sportName { color: var(--color-primary); }
+
+/* ── Turf Grid ────────────────────────────────────────────────────── */
+.turfGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-xl);
+}
+
+.skeletonCard {
+  height: 360px;
+  border-radius: var(--radius-lg);
+}
+
+/* ── City Grid ────────────────────────────────────────────────────── */
+.cityGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-lg);
+}
+
+.cityCard {
+  padding: var(--space-lg);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text) !important;
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+}
+
+.cityCard:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.cityName {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-lg);
+  color: var(--color-text);
+}
+
+.cityCount {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+}
+
+/* ── Features Grid ────────────────────────────────────────────────── */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-xl);
+}
+
+.feature {
+  padding: var(--space-2xl) var(--space-xl);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(16, 185, 129, 0.15);
+}
+
+.feature h3 {
+  font-size: var(--font-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+.feature p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+  line-height: 1.7;
+}
+
+.featureIcon {
+  font-size: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .turfGrid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .featureGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .heroTitle { font-size: clamp(2rem, 8vw, 3rem); }
+  .heroSub   { font-size: var(--font-base); }
+  .hero      { padding: 70px var(--space-md) 60px; min-height: 420px; }
+  .section   { padding: var(--space-2xl) 0; }
+  .sectionTitle { font-size: var(--font-2xl); }
+  .sportGrid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: var(--space-md); }
+  .cityGrid  { grid-template-columns: repeat(2, 1fr); }
+  .turfGrid  { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .featureGrid { gap: var(--space-lg); }
+}
+
+@media (max-width: 480px) {
+  .hero       { padding: 60px var(--space-sm) 50px; min-height: 380px; }
+  .heroTitle  { font-size: clamp(1.8rem, 9vw, 2.5rem); }
+  .heroSub    { font-size: var(--font-sm); }
+  .heroContent { gap: var(--space-lg); }
+  .sportGrid  { grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+  .sportCard  { padding: var(--space-lg) var(--space-sm); }
+  .sportIcon  { font-size: 2rem; }
+  .turfGrid   { grid-template-columns: 1fr; }
+  .cityGrid   { grid-template-columns: 1fr; }
+  .featureGrid { grid-template-columns: 1fr; }
+  .sectionHeader { flex-direction: column; align-items: flex-start; }
+}
